@@ -44,6 +44,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
   gem 'rspec-rails'
+  gem 'simplecov', require: false
 end
 
 group :development do
@@ -56,3 +57,4 @@ end
 
 gem 'haml-rails', '~> 2.0'
 gem 'coffee-rails'
+gem "rails-controller-testing"
