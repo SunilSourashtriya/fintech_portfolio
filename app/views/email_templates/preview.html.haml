@@ -1,0 +1,15 @@
+%h1 Template Preview
+.mt-2
+  = link_to 'Back to Templates', email_templates_path, class: 'btn btn-ghost'
+
+.card.mt-3
+  %h3.muted Subject
+  %div.mt-2
+    %strong= @email_template.subject if defined?(@email_template)
+
+  %h3.muted.mt-3 Body
+  %div.mt-2
+    - if defined?(@email_template)
+      = simple_format @email_template.body
+    - else
+      %em No template loaded.

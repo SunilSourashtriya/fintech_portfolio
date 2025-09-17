@@ -1,0 +1,36 @@
+%h1 Contacts
+
+- @contacts.each do |contact|
+  .card
+    .flex.justify-between.items-center
+      %div
+        %h3= contact.name
+        %div.muted= "#{contact.email} • #{contact.organization.name}"
+      %div
+        %span.muted Best/Worst
+        %div
+          %strong= "#{contact.best_performance}%"
+          %span.muted 
+          %strong= "#{contact.worst_performance}%"
+
+    %div.mt-3
+      %table
+        %thead
+          %tr
+            %th Portfolio
+            %th Balance
+            %th Performance
+        %tbody
+          - contact.portfolios.each do |p|
+            %tr
+              %td= p.name
+              %td= number_with_delimiter(p.balance)
+              %td= "#{p.performance}%"
+
+    %div.mt-3.flex.items-center.gap-3
+      %label{for: "template_#{contact.id}"} Select Template
+      = select_tag "template_#{contact.id}", options_from_collection_for_select(@email_templates, :id, :subject), class: 'template-select'
+      = button_tag 'Preview', type: 'button', class: 'btn btn-ghost preview-btn', data: { contact_id: contact.id }
+      = button_tag 'Send', type: 'button', class: 'btn btn-primary send-btn', data: { contact_id: contact.id }
+
+    %div.preview-container.mt-3{id: "preview_#{contact.id}"}

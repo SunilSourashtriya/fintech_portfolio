@@ -1,0 +1,24 @@
+%h1 Email Templates
+.mt-2
+  = link_to '+ New Template', new_email_template_path, class: 'btn btn-primary'
+
+%table.mt-3
+  %thead
+    %tr
+      %th ID
+      %th Subject
+      %th Actions
+  %tbody
+    - @email_templates.each do |t|
+      %tr
+        %td= t.id
+        %td= t.subject
+        %td
+          = link_to 'View', '#', class: 'btn btn-ghost view-template', data: { template_id: t.id }
+          = link_to 'Edit', edit_email_template_path(t), class: 'btn btn-ghost'
+          = link_to 'Preview', '#', class: 'btn btn-ghost preview-template', data: { template_id: t.id }
+          = link_to 'Delete', email_template_path(t), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
+
+.card.mt-3#template_preview
+  %h3.muted Preview
+  %pre#template_preview_content

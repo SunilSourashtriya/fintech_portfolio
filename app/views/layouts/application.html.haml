@@ -1,0 +1,27 @@
+!!!
+%html
+  %head
+    %meta{charset: "utf-8"}
+    %meta{name: "viewport", content: "width=device-width, initial-scale=1"}
+    %title= content_for?(:title) ? yield(:title) : "Fintech PMS"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload"
+    = javascript_include_tag "application", defer: true, "data-turbo-track": "reload"
+  %body
+    .navbar
+      .container
+        = link_to (content_for?(:brand) ? yield(:brand) : "Fintech PMS"), root_path rescue link_to("Fintech PMS", "/")
+        %nav.nav-links
+          = link_to "Contacts", contacts_path rescue nil
+          = link_to "Email Templates", email_templates_path rescue nil
+
+    .flash-header
+      .container
+        - if flash[:notice]
+          %div.notice= flash[:notice]
+        - if flash[:alert]
+          %div.alert= flash[:alert]
+
+    .container
+      = yield

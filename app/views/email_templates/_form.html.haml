@@ -1,0 +1,12 @@
+= form_with model: @email_template, local: true do |f|
+  .card
+    %h3.muted Template Details
+    .mt-3
+      = f.label :subject
+      = f.text_field :subject
+    .mt-3
+      = f.label :body
+      = f.text_area :body, rows: 12
+    .mt-3
+      = f.submit 'Save', class: 'btn btn-primary'
+      = link_to 'Cancel', email_templates_path, class: 'btn btn-ghost'
