@@ -55,6 +55,6 @@ group :development do
   gem "error_highlight", ">= 0.4.0", platforms: [ :ruby ]
 end
 
-gem 'haml-rails', '~> 2.0'
+gem 'haml-rails', '~> 3.0'
 gem 'coffee-rails'
 gem "rails-controller-testing"
